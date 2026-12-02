@@ -12,6 +12,7 @@
     "start": "next start",
     "test:e2e": "playwright test",
     "test:recommendations": "node --experimental-strip-types --test tests/recommendation.test.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:plano": "playwright test -c playwright.plano.config.ts"
   },
   "dependencies": {

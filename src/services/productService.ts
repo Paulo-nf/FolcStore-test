@@ -35,11 +35,18 @@ async function payloadProduto(produto: CriarProdutoDTO) {
   };
 }
 
+export interface Categoria { id: string; nome: string }
+
 export const productService = {
   async getCategorias(): Promise<string[]> {
-    return (await backendApi.get<{ id: string; nome: string }[]>('/categorias')).data.map(c => c.nome);
+    return (await productService.getCategoriasComId()).map(c => c.nome);
+  },
+  async getCategoriasComId(): Promise<Categoria[]> {
+    return (await backendApi.get<Categoria[]>('/categorias')).data;
   },
   getAll: () => listar(),
+  /** Parâmetros do GET /produtos, já convertidos por parametrosCatalogo. */
+  buscarCatalogo: (params: Record<string, string>) => listar(params),
   getByArtesao: (idArtesao: string) => listar({ idArtesao }),
   searchByText: (busca: string) => listar({ busca }),
   async getById(id: string | number): Promise<Produto> {
