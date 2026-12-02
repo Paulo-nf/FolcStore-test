@@ -3,7 +3,7 @@ import { test, expect, type Page } from '@playwright/test';
 // Produto do seed E2E: "Vaso do fluxo local", R$ 12,50, Olinda, categoria Cerâmica, 5 em estoque.
 const PRODUTO = 'Vaso do fluxo local';
 
-async function esperarConsulta(page: Page, acao: () => Promise<void>) {
+async function esperarConsulta(page: Page, acao: () => Promise<unknown>) {
   const resposta = page.waitForResponse(r => r.url().includes('/api/produtos?') && r.request().method() === 'GET');
   await acao();
   return new URL((await resposta).url()).searchParams;
