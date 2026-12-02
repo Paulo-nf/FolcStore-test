@@ -9,7 +9,7 @@ A equipe utilizou ferramentas de Inteligência Artificial durante o desenvolvime
 
 Caso tenha utilizado, descreva de forma geral como a IA apoiou o desenvolvimento do projeto.
 
-A equipe utilizou Inteligência Artificial (Gemini) como assistente para criar a estrutura inicial (boilerplate) do frontend, implementar lógica de negocio e codigo exemplo para a equipe entender o funcionamento e boilerplate de bibliotecas como Zustand. Além disso, a IA apoiou o entendimento do ciclo de vida de renderização do Next.js (Hydration), estruturou requisições HTTP (Axios) para a Fake API, e ajudou a depurar erros lógicos no fluxo de hooks do React.
+A equipe utilizou Inteligência Artificial (Gemini) como assistente para criar a estrutura inicial (boilerplate) do frontend, implementar lógica de negocio e codigo exemplo para a equipe entender o funcionamento e boilerplate de bibliotecas como Zustand. Além disso, a IA apoiou o entendimento do ciclo de vida de renderização do Next.js (Hydration), estruturou requisições HTTP (Axios) para a Fake API, e ajudou a depurar erros lógicos no fluxo de hooks do React. Na integração com o backend Express, a equipe usou o Claude (pelo Claude Code) para levar avaliações, envio e painel admin ao backend, automatizar o Plano de Testes E2 com Playwright, mover os filtros da vitrine para o backend e sincronizar o fork com o repositório original.
 ---
 
 ## 2. Ferramentas utilizadas
@@ -19,7 +19,7 @@ A equipe utilizou Inteligência Artificial (Gemini) como assistente para criar a
 | ChatGPT | | |
 | GitHub Copilot | | |
 | Gemini | Estruturação de estado global (Zustand), resolução de bugs do Next.js, comandos Git, configuração de Fake API (json-server) e automação de scripts NPM. | Paulo Nery |
-| Claude | Elaboração de planos de implementação (endereço/pagamento no checkout e recomendação de produtos - RF31) revisados com a equipe antes da execução, seguidos da implementação, correção de contrato inválido na Fake API e testes contra dados reais. | Manoel |
+| Claude | Elaboração de planos de implementação (endereço/pagamento no checkout e recomendação de produtos - RF31) revisados com a equipe antes da execução, seguidos da implementação, correção de contrato inválido na Fake API e testes contra dados reais. Pelo Claude Code: integração das telas restantes ao backend Express, automação do Plano de Testes E2, filtros da vitrine, correções de bugs, sincronização do fork e pull requests. | Manoel, Paulo Nery |
 | Outra | | |
 
 ---
@@ -55,6 +55,14 @@ A equipe utilizou Inteligência Artificial (Gemini) como assistente para criar a
 | 23/09/2026 | Gemini | Correção da validação de limite de itens ao adicionar no carrinho a partir da página do produto e diferenciação de feedback visual ("Esgotado" vs "Limite atingido"). | Frontend, Produto e Carrinho | Sim | A IA resolveu um problema de tipagem (String vs Number) que impedia o cálculo correto do estoque restante com o carrinho. |
 | 17/09/2026 | Claude | Modelagem de tipos (`Endereco` com `id`/`cep`, `Order`, `Pagamento`), criação de `addressService` e `paymentService` seguindo o padrão já existente em `productService`, ativação do botão "Finalizar Compra" (sem `onClick` antes) e implementação da tela `/customer/checkout` com wizard de 2 passos (endereço → pagamento). | Frontend, Checkout, Endereço e Pagamento | Sim | A equipe testou o fluxo simulando as chamadas contra o `json-server` real (`curl`) e corrigiu um JSON inválido no `base-db.json` (vírgula faltando) que impedia a Fake API de subir. |
 | 22/09/2026 | Claude | Implementação do módulo de recomendação de produtos (RF31): novo `recommendationService` com lógica em cascata (histórico de compras por categoria → produtos mais vendidos globalmente → mais recentes), novo método `getTodasCompras` no `orderService`, e seção "Recomendados para Você" no painel do comprador. | Frontend, Recomendação e Pedidos | Sim | A equipe simulou os 3 cenários (cliente com histórico, cliente novo, banco sem pedidos) contra dados reais do `json-server` e corrigiu 2 bugs de lógica encontrados nesse teste: o sistema recomendava de volta um produto que o cliente já havia comprado, e o fallback final quebrava por causa de um campo (`ativo`) `undefined` no banco de testes. |
+| 29/11/2026 | Claude | Envio, recebimento, avaliações e painel admin passam a usar o backend Express, e o cliente do json-server (`apiService`) é removido (PR #3 do original, PR #2 do fork). | Frontend, Pedidos, Avaliações, Admin | Sim | PR aceito no fork. |
+| 29/11/2026 | Claude | Telas de login mostram "E-mail ou senha inválidos" quando a senha está errada (TC16) (PR #4 do original, PR #3 do fork). | Frontend, Autenticação | Sim | PR aceito no fork. |
+| 29/11/2026 | Claude | Automação do Plano de Testes E2 (TC01–TC17) com Playwright, com banco temporário carregado do `base-db.json` (PR #5 do original, PR #4 do fork). | Testes | Sim | PR aceito no fork. Depende do script `iniciar-plano.mjs` do PR #8 do backend, que foi fechado. |
+| 30/11/2026 | Claude | Cadastro valida senha forte e CPF como o backend, ajuste vindo do review do PR #4 do backend (PR #6 do original, PR #5 do fork). | Frontend, Cadastro | Sim | PR aceito no fork. |
+| 02/12/2026 | Claude | Vitrine envia busca, região, matéria-prima, faixa de preço, ordenação, categoria e "só com estoque" ao backend, em vez de filtrar no navegador (PR #6 do fork). | Frontend, Vitrine | Sim | PR aceito no fork. Testes unitários e E2E novos. |
+| 02/12/2026 | Claude | README do frontend reescrito (PR #7 do fork). | README | Sim | PR aceito no fork. |
+| 02/12/2026 | Claude | Sincronização do fork com `heitorjalfim/folcstore-frontend`. Nos conflitos de `userService` e `avaliacaoService` ficaram as versões que usam o backend Express. | Versionamento | Sim | O integrante pediu o sync sem perder funcionalidade. |
+| 02/12/2026 | Claude | Correções encontradas ao rodar todos os testes: tipo que quebrava o `npm run build` (PR #8 do fork) e busca do Plano de Testes, que procurava o botão "Search" removido (PR #9 do fork). | Testes, Build | Sim | PRs #8 e #9 aceitos no fork. |
 
 ---
 
@@ -169,6 +177,22 @@ Prompt ou descrição:
 Como a resposta foi utilizada:
 > A IA identificou e resolveu um problema lógico sutil em que as comparações de ID no Zustand estavam quebrando por conta da conversão indevida para `Number()`. A correção garantiu a estabilidade do carrinho e melhorou a experiência visual diferenciando um produto puramente sem estoque de um produto cujas últimas unidades já estão na posse (carrinho) do próprio cliente.
 
+### Prompt 14
+
+Prompt ou descrição:
+> "termine de implementar os filtros no backend e cheque se são usados corretamente no front"
+
+Como a resposta foi utilizada:
+> A conferência mostrou que a vitrine baixava todos os produtos e filtrava a categoria no navegador, e que o campo de busca prometia procurar por artesão e cidade, o que o backend não faz. A vitrine passou a enviar os filtros ao backend, ganhou campos próprios para região e matéria-prima, e o texto do campo de busca foi corrigido.
+
+### Prompt 15
+
+Prompt ou descrição:
+> "faça o sync do front, disfazendo qualquer mudança necessaria pra nao perder funcionalidade com os commits vindos"
+
+Como a resposta foi utilizada:
+> Os commits novos (ADRs 001–003 e refactors de `userService` e `avaliacaoService`) entraram no fork. Os refactors mexiam no cliente do json-server, que o fork já tinha trocado pelo backend Express. Por isso ficaram as versões do fork: a checagem de e-mail e CPF repetidos e a média do artesão continuam funcionando, agora no backend.
+
 ---
 
 ## 5. Partes do projeto que tiveram apoio de IA
@@ -183,7 +207,7 @@ Marquem os itens em que houve uso de IA.
 - [x] Tipagem TypeScript
 - [x] Consumo de API
 - [x] Fake API
-- [ ] Backend
+- [x] Backend *(integração com o backend Express)*
 - [ ] Banco de dados
 - [x] Autenticação *(Mock de papéis/roles)*
 - [x] Carrinho
@@ -191,9 +215,9 @@ Marquem os itens em que houve uso de IA.
 - [x] Recomendação
 - [ ] Processamento assíncrono
 - [x] Cache *(Uso de LocalStorage)*
-- [ ] Testes
+- [x] Testes
 - [x] Documentação
-- [ ] README
+- [x] README
 - [ ] Deploy *(Apoio inicial com comandos de inicialização Git/GitHub)*
 - [x] Correção de bugs
 - [ ] Outro:
@@ -225,6 +249,8 @@ Registro da equipe:
 - Tela em branco por dependência de Hooks: Durante a implementação da proteção do Dashboard, a equipe enfrentou um erro de "not loading" (tela em branco). A IA foi utilizada para diagnosticar que o gatilho de redirecionamento falhava por conta de um array de dependências vazio `[]` no `useEffect`, além de uma inconsistência de tipagem (`nome` vs `nomeArtesao`) não alinhada ao contrato da API. A equipe corrigiu ambas as falhas guiada pela explicação técnica.
 - Limite de tokens
 - Queria tratar erros quebrando o programa
+- Ao trocar a busca da vitrine (PR #6 do fork), a IA não atualizou o Plano de Testes, que procurava o botão "Search", e deixou um erro de tipo num teste novo que quebrava o `npm run build`. Os dois só apareceram quando todos os testes foram rodados, e foram corrigidos nos PRs #8 e #9 do fork.
+- O teste E2E de compra falhou em 2 de 12 execuções seguidas, sem erro reproduzível depois. A causa provável é a primeira compilação do Next em modo dev; ainda não foi investigado a fundo.
 
 
 ---
