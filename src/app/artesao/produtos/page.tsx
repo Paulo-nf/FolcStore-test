@@ -26,6 +26,7 @@ import { FiPlus, FiEdit, FiExternalLink, FiPackage, FiArrowLeft, FiAlertCircle }
 import { productService } from '@/services/productService';
 import { sessionStore } from '@/store/sessionStore';
 import { Produto } from '@/types/product';
+import { imagemDoProduto } from "@/services/imagemProduto";
 
 function createSlug(titulo: string) {
   return titulo
@@ -198,7 +199,7 @@ export default function GerenciarCatalogoPage() {
         ) : (
           <Grid templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }} gap={6}>
             {produtos.map((prod) => {
-              const foto = prod.galeriaImagens?.[0] || prod.linkImagens?.[0] || prod.imagem || 'https://picsum.photos/400/300';
+              const foto = imagemDoProduto(prod);
               const productUrl = `/product/${createSlug(prod.titulo)}-${prod.id}`;
 
               return (
