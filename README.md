@@ -1,24 +1,3 @@
-## Compra local com o backend Express
-
-Login/cadastro JWT, catálogo, carrinho, endereços, checkout e histórico agora usam
-o backend em `http://localhost:3003/api`. Inicie `npm run dev` no backend e neste
-frontend e abra `http://localhost:3000/customer/register` para começar.
-O pagamento é apenas simulado; nenhum dado de cartão é necessário.
-
-Veja o [guia da compra local](https://github.com/pedrofalcaos/folcstore-backend/blob/main/docs/compra-local.md).
-Sessões e cadastros antigos do json-server precisam de novo login/cadastro no Express.
-Use `NEXT_PUBLIC_BACKEND_URL` para configurar a URL. Os comandos e endpoints legados
-descritos abaixo ainda são referência das funcionalidades não migradas.
-
-Testes: `npm run test:recommendations`, `npm run test:e2e` (Chrome instalado e backend
-em pasta irmã) e `npm run build`.
-
-Plano de Testes E2 (TC01–TC17) automatizado: `npm run test:plano`. Sobe o backend da
-pasta irmã com um banco temporário importado do `base-db.json` (equivalente ao
-`npm run produzirDB`) e o Next em portas próprias (3200/3203). As contas do plano usam
-a senha `SEED_PASSWORD` (padrão `senha123`), não `senha`. O TC10 fica marcado como
-`fixme`: o checkout atual não tem campos de cartão.
-
 <div align="center">
 
 # 🏺 FolcStore — Marketplace de Artesanato
@@ -29,7 +8,6 @@ a senha `SEED_PASSWORD` (padrão `senha123`), não `senha`. O TC10 fica marcado 
 [![React](https://img.shields.io/badge/React-19.2-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Chakra UI](https://img.shields.io/badge/Chakra_UI-v3-319795?style=for-the-badge&logo=chakraui&logoColor=white)](https://chakra-ui.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Render](https://img.shields.io/badge/Render-Deployed-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://render.com/)
 
 </div>
 
@@ -37,12 +15,15 @@ a senha `SEED_PASSWORD` (padrão `senha123`), não `senha`. O TC10 fica marcado 
 
 ## 📖 Descrição
 
-O **FolcStore** é um marketplace desenvolvido para conectar mestres e cooperativas de artesanato diretamente a compradores em escala nacional. No comércio tradicional de artesanato, pequenos produtores enfrentam barreiras severas de visibilidade, dispersão de catálogo e perda de margem de lucro para intermediários. 
+O **FolcStore** é um marketplace desenvolvido para conectar mestres e cooperativas de artesanato diretamente a compradores em escala nacional. No comércio tradicional de artesanato, pequenos produtores enfrentam barreiras severas de visibilidade, dispersão de catálogo e perda de margem de lucro para intermediários.
 
 A aplicação soluciona esses problemas ao estruturar:
-* **Vitrine Cultural Especializada:** Descoberta de produtos categorizados por técnicas tradicionais (cerâmica, xilogravura, renda de bilro, marcenaria), matéria-prima e região de produção.
-* **Canal Direto do Artesão:** Painel com gestão de catálogo com suporte a obras únicas (estoque único e imutável) e produção em lote (com prazos específicos de fabricação), além do fluxo de fulfillment (declaração de envio e registro de rastreio).
-* **Experiência de Compra Integrada:** Carrinho persistente, gestão de múltiplos endereços de entrega, pagamento simulado multimeios (Pix e Cartão de Crédito) e módulo de avaliações pós-entrega com impacto direto na reputação do artesão.
+* **Vitrine Cultural Especializada:** descoberta de produtos por categoria, técnica tradicional, matéria-prima, região de produção e faixa de preço.
+* **Canal Direto do Artesão:** gestão de catálogo com suporte a obras únicas (estoque único) e produção em lote (com prazo de fabricação), além do fluxo de envio com código de rastreio.
+* **Experiência de Compra Integrada:** carrinho persistente, múltiplos endereços de entrega, pagamento simulado (Pix e Cartão de Crédito) e avaliações pós-entrega que formam a reputação do artesão.
+
+Este repositório é o **frontend**. A API fica no repositório
+[`folcstore-backend`](https://github.com/pedrofalcaos/folcstore-backend) (Express + Prisma).
 
 ---
 
@@ -50,135 +31,149 @@ A aplicação soluciona esses problemas ao estruturar:
 
 * **Enzo Amorim** — Full Stack Developer
 * **Heitor Jalfim** — Full Stack Developer & Techleader
-* **Luiz Xavier** — Full stack Developer & UI/UX
+* **Luiz Xavier** — Full Stack Developer & UI/UX
 * **Manoel Henrique** — Full Stack Developer & Arquiteto de banco de dados
 * **Paulo Nery da Fonseca** — Full Stack Developer
 * **Rodrigo Souza** — Full Stack Developer & DevOps
-* **Thomaz Barros** — Administrador de banco de dados 
-* **
+* **Thomaz Barros** — Administrador de banco de dados
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
-### Frontend
-* **Framework:** Next.js 16 (App Router com Turbopack)
-* **Biblioteca Base:** React 19
+* **Framework:** Next.js 16 (App Router com Turbopack) e React 19
 * **Linguagem:** TypeScript
-* **Design System & Componentes:** Chakra UI v3, Emotion e React Icons
-* **Gerenciamento de Estado:** Zustand (com middleware `persist` via LocalStorage para sessão e carrinho)
-* **Cliente HTTP:** Axios
-
-### Backend & Persistência
-* **Fase Atual (Avaliação 1 - Mock API):** Fake REST API estruturada sobre o `json-server` (v0.17.4), utilizando isolamento de dados via `base-db.json` e `running-db.json`, com reescrita de rotas RESTful através de `routes.json`.
-* **Arquitetura Alvo (Planejada para Avaliação 2):** Backend desacoplado em **Node.js** com API RESTful estruturada e persistência relacional em **PostgreSQL**.
-* **Autenticação:** Simulação client-side com persistência de tokens/sessão por papéis de acesso (*Customer*, *Artesao* e *Admin*).
-
-### Infraestrutura
-* **Plataforma de Nuvem:** Render Cloud Services
-* **Ambiente de Execução:** Contêineres Node.js independentes para Frontend e API
-* **Versionamento e CI/CD:** Git & GitHub
+* **Componentes:** Chakra UI v3, Emotion e React Icons
+* **Estado:** Zustand (`persist` no LocalStorage para sessão e carrinho, sincronizado com o carrinho do backend)
+* **HTTP:** Axios, com o JWT da sessão em cada requisição
+* **Backend:** API Express + Prisma (SQLite local, PostgreSQL no deploy) e serviço Python de recomendações
+* **Testes:** `node:test` (unitários) e Playwright (ponta a ponta)
 
 ---
 
 ## 💻 Como Executar Localmente
 
 ### Pré-requisitos
-* **Node.js:** Versão 20.x ou superior instalada
-* **npm:** Versão 10.x ou superior
+* **Node.js** 22.12 ou superior
+* O backend clonado na **pasta irmã** `../folcstore-backend` (os testes E2E dependem disso)
 
-### 1. Clonagem e Dependências
-bash
-git clone [https://github.com/heitorjalfim/FolcStore.git](https://github.com/heitorjalfim/FolcStore.git)
-cd FolcStore
-npm install
+```text
+pasta-do-projeto/
+  folcstore-backend/
+  folcstore-frontend/
+```
 
+### 1. Backend
+Siga o README do backend: `npm ci`, criar o `.env`, `npm run db:generate`,
+`npm run db:migrate`, `npm run db:seed` e `npm run dev`. A API fica em
+http://localhost:3003/api. Para as recomendações, rode também `npm run recommender`
+no backend (porta 3004); sem ele, a área do cliente usa sugestões locais.
 
-### 2. Inicialização da Base de Dados Local
-O script cria uma instância limpa da base de execução (running-db.json) a partir do gabarito inicial (base-db.json):
+### 2. Frontend
+```bash
+npm ci
+cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
+npm run dev
+```
 
-npm run produzirDB
+Abra http://localhost:3000. Entre com as contas do seed do backend
+(`comprador@example.com`, `artesao@example.com`, `admin@example.com`, senha
+`SEED_PASSWORD` do `.env` do backend) ou crie uma conta em `/customer/register`.
 
-### 3. Execução Concorrente da Aplicação
-O comando inicia simultaneamente o servidor frontend do Next.js (porta 3000) e a API do json-server (porta 3001):
+O pagamento é apenas simulado; nenhum dado de cartão real é necessário.
 
-npm run dev:full
+### Massa do Plano de Testes
+Para usar as contas e os 180 produtos do `base-db.json` (`comprador@gmail.com`,
+`artesao1@folcstore.com.br`, `admin@gmail.com`...), rode no backend
+`npm run db:importar-base -- --reset`. As senhas são a `SEED_PASSWORD` do backend,
+não `senha`, porque o backend exige no mínimo 8 caracteres.
 
-A saber:
-Frontend Web: http://localhost:3000
-Endpoints da API: http://localhost:3001
+## 🔧 Variáveis de Ambiente
 
-## Variáveis de Ambiente
-A aplicação utiliza uma variável pública para orientar a camada de serviços HTTP (src/services/apiService.ts) quanto ao endereço da API REST, adaptando-se automaticamente entre os ambientes local e de produção.
+| Variável | Para que serve | Padrão |
+| --- | --- | --- |
+| `NEXT_PUBLIC_BACKEND_URL` | URL da API Express, terminada em `/api` | `http://localhost:3003/api` |
 
-## ✨ Funcionalidades Implementadas
+Por começar com `NEXT_PUBLIC_`, o valor entra no build: no deploy, defina a variável
+antes de gerar o build.
 
-### 🛍️ Comprador (Cliente)
-[x] Vitrine e Catálogo: Listagem dinâmica com filtros por categoria, busca textual com debounce e paginação simulada.   
-[x] Detalhes da Peça: Página de produto com galeria de imagens, especificações da técnica regional e cálculo de estoque restante em tempo real.   
-[x] Carrinho Drawer: Carrinho de compras lateral persistente no navegador com controle de quantidade e exclusão.   
-[x] Checkout em 2 Etapas: Gestão de múltiplos endereços de entrega e simulação de pagamento via Cartão de Crédito e Pix.   
-[x] Acompanhamento de Pedidos: Central "Meus Pedidos" com rastreio de envio, confirmação de recebimento e envio de avaliações (nota 0 a 10 com comentário de até 2000 caracteres).   
+## 🧪 Testes
 
-### 🏺 Artesão (Vendedor)
-[x] Autenticação e Perfil: Cadastro e login com vínculo de polo regional de produção.   
-[x] Gestão de Vendas (Fulfillment): Listagem de compras recebidas com dados de entrega do cliente e funcionalidade de declarar envio com código de postagem.   
-[x] Cadastro Diferenciado de Produtos: Formulários com live-preview para Peça Única (estoque travado em 1) e Produção em Lote (estoque variável e prazo de fabricação).   
-[x] Manutenção de Catálogo: Edição rápida de preços e descrições com validações numéricas estritas.   
+| Comando | O que roda |
+| --- | --- |
+| `npm run test:unit` | Testes unitários (`tests/*.test.mjs`): validação do cadastro, filtros do catálogo e recomendações locais |
+| `npm run test:e2e` | Playwright: cadastro, compra, catálogo com filtros e recomendações. Sobe sozinho o backend da pasta irmã com um banco temporário (porta 3103) e o Next na porta 3100 |
+| `npm run test:plano` | Plano de Testes E2 (TC01–TC17) com a massa do `base-db.json`, nas portas 3200/3203 |
+| `npm run build` | Build de produção, que também checa os tipos |
+| `npx eslint .` | Lint |
+
+Os testes Playwright usam o Google Chrome instalado (`channel: 'chrome'`). O
+`test:plano` precisa do script `tests/iniciar-plano.mjs` do backend, que ainda não
+está no `main` do backend. O TC10 fica marcado como `fixme`: o checkout não tem
+campos de cartão.
+
+## ✨ Funcionalidades
+
+### 🛍️ Comprador
+- [x] **Vitrine:** busca por nome ou descrição; filtros por categoria, região, matéria-prima, faixa de preço e estoque; ordenação por data, preço ou nome. Todos os filtros são aplicados pelo backend.
+- [x] **Detalhes da peça:** galeria, técnica, região e estoque restante considerando o carrinho.
+- [x] **Carrinho:** persistido no navegador e no backend, com controle de quantidade.
+- [x] **Checkout:** múltiplos endereços, pagamento simulado (Cartão de Crédito ou Pix), pedido idempotente.
+- [x] **Meus pedidos:** situação de entrega por item, código de rastreio, confirmação de recebimento e avaliação (nota 0 a 10, comentário de até 2000 caracteres).
+- [x] **Recomendações:** "Recomendados para Você", vindos do serviço Python pelo backend, com sugestões locais se o serviço falhar.
+
+### 🏺 Artesão
+- [x] **Cadastro e perfil público:** região de produção, biografia e nota média das avaliações.
+- [x] **Vendas:** pedidos recebidos com dados de entrega e declaração de postagem com código de rastreio (`AB123456789BR`).
+- [x] **Produtos:** formulários de Peça Única (estoque 0 ou 1) e Produção em Lote (estoque e prazo de fabricação), com categorias cadastradas no backend.
 
 ### 📊 Administrador
+- [x] **Painel:** faturamento, transações, peças vendidas e entregas pendentes, calculados sobre os últimos 100 pedidos.
+- [x] **Proteção de rotas:** cada área exige login com o perfil certo.
 
-[x] Painel de Controle: Métricas agregadas de faturamento bruto, total de transações, peças comercializadas e entregas pendentes.   
-[x] Proteção de Rotas: Bloqueio de acesso para usuários não autenticados.
+## 🗂️ Estrutura
 
-## 📡 Rotas da API (Fake REST API)
-A API simula o prefixo /api/v1/ através do roteamento configurado em routes.json:
+```text
+src/
+  app/                  páginas (App Router), agrupadas por perfil
+    customer/           área do comprador
+    artesao/            área do artesão e perfil público (/artesao/[slug])
+    admin/              painel administrativo
+    product/[slug]/     detalhe do produto
+    components/         componentes compartilhados
+  services/             chamadas à API (backendApi.ts configura o Axios e o JWT)
+  store/                Zustand: sessão e carrinho
+  types/                tipos compartilhados
+tests/                  testes unitários (*.test.mjs) e E2E (*.spec.ts, plano/)
+```
 
-## Rotas da API
+A API usa rotas em português (`/produtos`), preços em centavos e listas paginadas
+(`{ dados, pagina, limite, total, totalPaginas }`). Os services convertem para os
+tipos da interface (preço em reais). O contrato completo está no Swagger do backend
+(`/api-docs`).
 
-| Método | Endpoint | Descrição | Parâmetros / Corpo |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/products` | Lista todos os produtos cadastrados no catálogo | `q` (busca textual), `categoria`, `idArtesao` |
-| `GET` | `/products/:id` | Retorna os detalhes de um produto específico | `id` (parâmetro de rota) |
-| `POST` | `/products` | Cadastra um novo produto (peça única ou lote) | Objeto JSON com dados completos da peça |
-| `PATCH`| `/products/:id` | Atualiza campos parciais do produto (preço, descrição) | Objeto JSON com os campos a modificar |
-| `GET` | `/artesaos` | Consulta a listagem de artesãos cadastrados | `email`, `senha` (para autenticação)[cite: 3] |
-| `GET` | `/artesaos/:id` | Retorna o perfil completo e biografia de um artesão | `id` (parâmetro de rota) |
-| `GET` | `/customers` | Consulta dados de compradores cadastrados | `email`, `senha` (para autenticação)[cite: 3] |
-| `GET` | `/orders` | Consulta histórico de pedidos e vendas | `idComprador`, `idArtesao` |
-| `POST` | `/orders` | Registra uma nova compra realizada no checkout | Objeto JSON com comprador, endereço, itens e pagamento |
-| `PATCH`| `/orders/:id` | Atualiza o status do pedido ou insere código de envio | `situacaoEntrega`, `codigoPostagem`, `avaliado` |
-| `GET` | `/avaliacoes` | Lista comentários e notas de avaliação por produto | `idProduto`, `idArtesao` |
-| `POST` | `/avaliacoes` | Registra uma nova avaliação de comprador | Objeto JSON com nota (0 a 10) e comentário textual |
-| `GET` | `/admins` | Consulta perfis com permissões administrativas | `email`, `senha`[cite: 3] |
+O `json-server` (`npm run produzirDB`, `npm run api`, `npm run dev:full`) e o
+`base-db.json` foram a API simulada da primeira avaliação. Hoje o `base-db.json`
+serve só como massa do Plano de Testes.
 
 ## 🌐 Deploy
-A publicação da aplicação é realizada no Render Cloud Services, utilizando uma topologia de dois serviços independentes para garantir o desacoplamento arquitetural entre a interface e os dados:
 
-### 1. Serviço de Backend (Fake API)
-    Plataforma: Render (Web Service - Node Runtime)
+A versão publicada em https://folcstore-web.onrender.com ainda é a da primeira
+avaliação, que usa o `json-server` (https://folcstore-api.onrender.com). Para
+publicar a versão atual:
 
-    Comando de Build: npm install
+1. Publique o backend (Render + PostgreSQL), conforme `docs/deploy-pi4-205.md` do backend.
+2. Confira `https://<backend>/api/health`.
+3. No serviço do frontend, defina `NEXT_PUBLIC_BACKEND_URL=https://<backend>/api`
+   e gere um novo build (`npm ci && npm run build`, execução com `npm start`).
+4. Cadastre `FRONTEND_URL` no backend com a URL pública do frontend (CORS).
 
-    Comando de Execução: npm run start:api
+## 🎥 Vídeo Demonstrativo
 
-    URL Pública do Serviço: https://folcstore-api.onrender.com
+Fluxos de compra, cadastro de produtos e gestão de entregas (primeira avaliação):
+https://youtu.be/_nkHeusjHcM
 
-    Endpoint de Teste Direto: https://folcstore-api.onrender.com/products
+## 📄 Documentação
 
-### 2. Serviço de Frontend (Aplicação Next.js)
-    Plataforma: Render (Web Service - Node Runtime)
-
-    Comando de Build: npm install && npm run build
-
-    Comando de Execução: npm start
-
-    Variável Injetada no Build: NEXT_PUBLIC_API_URL=https://folcstore-api.onrender.com
-
-    URL Pública da Aplicação: https://folcstore-web.onrender.com
-
-### 🎥 Evidências e Demonstração
-## 📺 Vídeo Demonstrativo
-Assista à demonstração dos fluxos completos de compra, cadastro de produtos e gestão de entregas:
-
-🔗 Vídeo Demonstrativo no YouTube: https://youtu.be/_nkHeusjHcM
+- [Requisitos](docs/requirements.md), [produto](docs/product.md) e [design](docs/design.md) do módulo de recomendação
+- [Declaração de uso de IA](docs/uso-de-ia.md)
