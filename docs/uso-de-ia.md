@@ -62,7 +62,7 @@ A equipe utilizou Inteligência Artificial (Gemini) como assistente para criar a
 | 02/12/2026 | Claude | Vitrine envia busca, região, matéria-prima, faixa de preço, ordenação, categoria e "só com estoque" ao backend, em vez de filtrar no navegador (PR #6 do fork). | Frontend, Vitrine | Sim | PR aceito no fork. Testes unitários e E2E novos. |
 | 02/12/2026 | Claude | README do frontend reescrito (PR #7 do fork). | README | Sim | PR aceito no fork. |
 | 02/12/2026 | Claude | Sincronização do fork com `heitorjalfim/folcstore-frontend`. Nos conflitos de `userService` e `avaliacaoService` ficaram as versões que usam o backend Express. | Versionamento | Sim | O integrante pediu o sync sem perder funcionalidade. |
-| 02/12/2026 | Claude | Correções encontradas ao rodar todos os testes: tipo que quebrava o `npm run build` (PR #8 do fork) e busca do Plano de Testes, que procurava o botão "Search" removido (PR #9 do fork). | Testes, Build | Sim | PR #8 aceito no fork; PR #9 em revisão. |
+| 02/12/2026 | Claude | Correções encontradas ao rodar todos os testes: tipo que quebrava o `npm run build` (PR #8 do fork) e busca do Plano de Testes, que procurava o botão "Search" removido (PR #9 do fork). | Testes, Build | Sim | PRs #8 e #9 aceitos no fork. |
 
 ---
 
