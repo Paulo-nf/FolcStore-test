@@ -28,8 +28,8 @@ async function sair(page: Page) {
 
 async function abrirProduto(page: Page, busca: string, titulo: string) {
   await page.goto('/');
-  await page.getByPlaceholder(/Search crafts/).fill(busca);
-  await page.getByRole('button', { name: 'Search' }).click();
+  // A vitrine busca no backend com debounce; não há mais botão "Search".
+  await page.getByLabel('Buscar produtos').fill(busca);
   await page.getByText(titulo).first().click();
   await expect(page).toHaveURL(/\/product\//);
   return page.url();
