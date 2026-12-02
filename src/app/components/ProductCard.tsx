@@ -11,6 +11,7 @@ import {
 import NextLink from "next/link";
 import { Product } from "@/types/product";
 import { useCartStore } from "@/store/cartStore";
+import { imagemDoProduto } from "@/services/imagemProduto";
 
 function createSlug(titulo: string) {
     return titulo
@@ -28,7 +29,7 @@ export interface ProductCardProps {
 
 export function ProductCard({ product, onAddToCart }: ProductCardProps) {
     const addItem = useCartStore((state) => state.addItem);
-    const imageSrc = product.linkImagens?.[0] ?? product.imagem ?? "/placeholder-product.png";
+    const imageSrc = imagemDoProduto(product);
     const productUrl = `/product/${createSlug(product.titulo)}--${product.id}`;
 
     const handleAdd = (e: React.MouseEvent) => {

@@ -8,6 +8,7 @@ import NextLink from "next/link";
 import { userService } from "@/services/userService";
 import { productService, extractProductId } from "@/services/productService";
 import { useCartStore } from "@/store/cartStore";
+import { imagemDoProduto } from "@/services/imagemProduto";
 import { Product, Artesao, CartItem } from "@/types";
 
 type PageProps = {
@@ -78,7 +79,7 @@ export default function DetalheProdutoPage({ params }: PageProps) {
         );
     }
 
-    const primeiraImagem = produto.linkImagens?.[0] || produto.imagem;
+    const primeiraImagem = imagemDoProduto(produto);
     const estoqueDisponivel = produto.quantidadeEstoque ?? 0;
 
     const quantidadeNoCarrinho = cartItems.reduce((total: number, item: CartItem) => {
@@ -125,17 +126,15 @@ export default function DetalheProdutoPage({ params }: PageProps) {
                     </Heading>
 
                     <Box mt={4} p={6} borderWidth="1px" borderRadius="lg" bg="white" w="full" boxShadow="sm" borderColor="gray.200">
-                        {primeiraImagem && (
-                            <Box mb={6} borderRadius="md" overflow="hidden" maxW="md" bg="gray.100">
-                                <Image
-                                    src={primeiraImagem}
-                                    alt={produto.titulo}
-                                    objectFit="cover"
-                                    w="full"
-                                    h="300px"
-                                />
-                            </Box>
-                        )}
+                        <Box mb={6} borderRadius="md" overflow="hidden" maxW="md" bg="gray.100">
+                            <Image
+                                src={primeiraImagem}
+                                alt={produto.titulo}
+                                objectFit="cover"
+                                w="full"
+                                h="300px"
+                            />
+                        </Box>
 
                         {/* Preço utilizando o tom forte da marca (brand.700 ou brand.800) */}
                         <Text fontSize="2xl" fontWeight="bold" color="brand.700" mb={2}>

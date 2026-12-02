@@ -9,6 +9,7 @@ import { buscarRecomendacoes } from "@/services/recommendationApiService";
 import { Product } from "@/types/product";
 import NextLink from "next/link";
 import { useCartStore } from "@/store/cartStore";
+import { imagemDoProduto } from "@/services/imagemProduto";
 import { CartDrawer } from "../components/CartDrawer";
 import {
   Box,
@@ -250,10 +251,7 @@ export default function CustomerDashboard() {
                   onClick={() => handleCardClick(product.id)}
                 >
                   <Image
-                    src={
-                      product.imagem ||
-                      "https://images.unsplash.com/photo-1544816155-12df9643f363?w=400"
-                    }
+                    src={imagemDoProduto(product)}
                     alt={product.titulo}
                     borderRadius="md"
                     h="140px"
@@ -298,10 +296,7 @@ export default function CustomerDashboard() {
                   onClick={() => handleCardClick(product.id)}
                 >
                   <Image
-                    src={
-                      product.imagem ||
-                      "https://images.unsplash.com/photo-1544816155-12df9643f363?w=400"
-                    }
+                    src={imagemDoProduto(product)}
                     alt={product.titulo}
                     borderRadius="md"
                     h="180px"

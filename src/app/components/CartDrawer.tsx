@@ -16,6 +16,7 @@ import {
 import { FiPlus, FiMinus, FiTrash2 } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/store/cartStore";
+import { imagemDoProduto } from "@/services/imagemProduto";
 import { sessionStore } from "@/store/sessionStore";
 
 interface CartDrawerProps {
@@ -77,15 +78,13 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                                         return (
                                             <Box key={item.product.id}>
                                                 <HStack gap={4}>
-                                                    {item.product.linkImagens?.[0] && (
-                                                        <Image
-                                                            src={item.product.linkImagens[0]}
-                                                            alt={item.product.titulo}
-                                                            boxSize="60px"
-                                                            objectFit="cover"
-                                                            borderRadius="md"
-                                                        />
-                                                    )}
+                                                    <Image
+                                                        src={imagemDoProduto(item.product)}
+                                                        alt={item.product.titulo}
+                                                        boxSize="60px"
+                                                        objectFit="cover"
+                                                        borderRadius="md"
+                                                    />
                                                     <VStack align="start" flex={1} gap={1}>
                                                         <Text fontWeight="semibold" fontSize="sm" lineClamp={1}>
                                                             {item.product.titulo}
